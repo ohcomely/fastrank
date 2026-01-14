@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastrank"
+version = "0.1.0"
+description = "Fast numerical rank estimation for large matrices with GPU support"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "FastRank Contributors"}
+]
+keywords = ["linear algebra", "rank estimation", "randomized algorithms", "GPU", "numerical methods"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+dependencies = [
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "cupy>=10.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+]
+viz = [
+    "matplotlib>=3.5.0",
+    "jupyter>=1.0.0",
+]
+all = [
+    "cupy>=10.0.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "matplotlib>=3.5.0",
+    "jupyter>=1.0.0",
+    "scikit-learn>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/fastrank/fastrank"
+Documentation = "https://fastrank.readthedocs.io"
+Repository = "https://github.com/fastrank/fastrank"
+Issues = "https://github.com/fastrank/fastrank/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fastrank*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

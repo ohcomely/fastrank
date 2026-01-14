@@ -1,0 +1,3 @@
+FastRank: Fast numerical rank estimation for large matrices using randomized sketching.
+Supports GPU acceleration via CuPy with automatic fallback to CPU.
+Implements double sketching algorithm with Gaussian, SRHT, and sparse sketch methods.
